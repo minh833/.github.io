@@ -1,0 +1,41 @@
+erDiagram
+    ENTERPRISE_ACCOUNT ||--o{ ORGANIZATION_DEPARTMENT : contains
+    ORGANIZATION_DEPARTMENT ||--o{ AI_AGENT_SPECIFICATION : employs
+    AI_AGENT_SPECIFICATION ||--o{ AGENT_SKILL : possesses
+    AI_AGENT_SPECIFICATION ||--o{ AGENT_TOOL_PERMISSION : granted
+    AI_AGENT_SPECIFICATION ||--o{ SWARM_TASK : assigned
+    SWARM_TASK ||--o{ TASK_EXECUTION_LOG : records
+    SWARM_TASK }o--o{ SWARM_MESSAGE : emits
+    WORKFLOW_DEFINITION ||--o{ WORKFLOW_NODE : defines
+    WORKFLOW_DEFINITION ||--o{ WORKFLOW_EDGE : connects
+    AI_AGENT_SPECIFICATION ||--o{ CONSENSUS_VOTE : casts
+    CONSENSUS_PROPOSAL ||--o{ CONSENSUS_VOTE : receives
+
+    AI_AGENT_SPECIFICATION {
+        string id PK
+        string name
+        string title
+        string department FK
+        string autonomyLevel
+        float hourlyCostUsd
+        float successRate
+    }
+
+    SWARM_TASK {
+        string id PK
+        string title
+        string description
+        string assignedAgentId FK
+        string supervisorId FK
+        string status
+        int progress
+        float estimatedCostUsd
+    }
+
+    WORKFLOW_DEFINITION {
+        string id PK
+        string name
+        string category
+        string version
+        float successRate
+    }

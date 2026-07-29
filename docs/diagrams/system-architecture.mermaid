@@ -1,0 +1,69 @@
+graph TB
+    subgraph "External Clients & Edge"
+        User["Enterprise User / Developer"]
+        Web["AGI Company OS Web Environment (GitHub Pages)"]
+        WAF["Cloudflare WAF / DDoS Scrubbing Edge"]
+    end
+
+    subgraph "Gateway & Routing Layer"
+        APIGateway["api-gateway-service (Port 8010)"]
+        GraphQL["graphql-federation-service (Port 8011)"]
+        WSRelay["websocket-relay-service (Port 8012)"]
+    end
+
+    subgraph "Identity & Security Mesh"
+        Auth["auth-service (Port 8002)"]
+        RBAC["rbac-policy-service (Port 8004)"]
+        ZeroTrust["zero-trust-firewall (Port 8121)"]
+    end
+
+    subgraph "Orchestration & Swarm Layer"
+        Swarm["swarm-orchestrator-service (Port 8036)"]
+        TaskQueue["task-queue-service (Port 8031)"]
+        Workflow["workflow-engine-service (Port 8030)"]
+        Raft["leader-election-service (Port 8043)"]
+    end
+
+    subgraph "Multi-LLM & Memory Layer"
+        Router["llm-router-service (Port 8050)"]
+        Milvus[("Milvus HNSW Vector DB")]
+        Neo4j[("Neo4j Knowledge Graph")]
+        Redis[("Redis Cluster v7")]
+    end
+
+    subgraph "Enterprise Data & Audit"
+        Postgres[("PostgreSQL Cluster v16")]
+        ClickHouse[("ClickHouse Analytics DB")]
+        Kafka["Kafka MSK Event Bus"]
+        WORM[("WORM Immutable Audit Vault")]
+    end
+
+    User --> Web
+    Web --> WAF
+    WAF --> APIGateway
+    WAF --> GraphQL
+    WAF --> WSRelay
+
+    APIGateway --> Auth
+    APIGateway --> RBAC
+    APIGateway --> Swarm
+
+    Swarm --> TaskQueue
+    Swarm --> Workflow
+    Swarm --> Raft
+
+    Swarm --> Router
+    Router --> Milvus
+    Router --> Neo4j
+    Router --> Redis
+
+    Swarm --> Kafka
+    Kafka --> ClickHouse
+    Kafka --> Postgres
+    Kafka --> WORM
+
+    classDef edge fill:#1e293b,stroke:#3b82f6,stroke-width:2px,color:#fff;
+    classDef service fill:#0f172a,stroke:#10b981,stroke-width:2px,color:#fff;
+    classDef db fill:#111827,stroke:#8b5cf6,stroke-width:2px,color:#fff;
+    class APIGateway,GraphQL,WSRelay,Swarm,TaskQueue,Workflow,Router service;
+    class Milvus,Neo4j,Redis,Postgres,ClickHouse,WORM db;
